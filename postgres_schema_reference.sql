@@ -1,0 +1,4 @@
+-- Reference only. app.py creates the database and all tables automatically on first start.
+-- Database : spasense      User : postgres      Password : siddhi
+-- Tables   : users, pending_registrations, otp_codes, scan_history
+-- Manual alternative in pgAdmin / psql:   CREATE DATABASE spasense;

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify OTP — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="otp">
+<main class="auth">
+  <section class="auth-side">
+    <a href="index.html" class="logo"><span class="logo-mark" data-i="leaf"></span>SPAMSENSE</a>
+    <h1>One quick step to keep you <span class="serif-accent">secure.</span></h1>
+    <p>We verify every sign-in with a one-time code so only you can access your account.</p>
+    <div class="auth-points">
+      <div><span class="f-icon" data-i="shield"></span>A new code is generated every time, in real time</div>
+      <div><span class="f-icon" data-i="clock"></span>Codes expire after 5 minutes</div>
+      <div><span class="f-icon" data-i="lock"></span>Never share your code with anyone</div>
+    </div>
+  </section>
+
+  <section class="auth-card glass center">
+    <div class="otp-badge" data-i="shield"></div>
+    <h2>Enter your code</h2>
+    <p class="sub">Enter the 6-digit code sent to<br><b id="maskedEmail" style="color:var(--text)">your mobile</b></p>
+    <div class="demo-sms" id="demoSms" hidden>
+      <div class="demo-sms-head"><span>💬 Demo SMS · local testing only</span><b id="demoTime">now</b></div>
+      <div class="demo-sms-body">Your SpamSense code is <strong id="demoCode">------</strong></div>
+      <button type="button" class="link" id="demoFill">Auto-fill code</button>
+    </div>
+    <p class="expiry" id="expiry">&nbsp;</p>
+    <form id="otpForm" novalidate>
+      <div class="otp" id="otpBox">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+      </div>
+      <div class="error" id="err" role="alert" style="margin-bottom:10px"></div>
+      <button class="btn btn-primary btn-lg btn-block" id="submitBtn" type="submit">Verify &amp; continue <span data-i="arrow"></span></button>
+    </form>
+    <p class="hint" style="margin-top:20px">Didn’t get the code? <button type="button" id="resend" class="link" disabled>Resend in <span id="timer">30</span>s</button></p>
+    <p class="hint" id="demoHint" style="margin-top:14px;color:var(--muted)"></p>
+    <p class="auth-foot"><a href="login.html" class="link">← Back to log in</a></p>
+  </section>
+</main>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/auth.js"></script>
+</body>
+</html>

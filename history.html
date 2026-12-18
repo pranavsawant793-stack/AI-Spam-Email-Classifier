@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan History — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="history">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="topbar" id="topbar"></div>
+
+    <section class="panel glass">
+      <div class="filters">
+        <label class="search" style="flex:1;min-width:220px"><span data-i="search"></span><input id="q" placeholder="Search messages…"></label>
+        <select class="select" id="fLabel"><option value="">All verdicts</option><option>Spam</option><option>Suspicious</option><option>Safe</option></select>
+        <select class="select" id="fChannel"><option value="">All channels</option><option>Email</option><option>SMS</option><option>Chat</option><option>Social</option></select>
+        <select class="select" id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest score</option><option value="low">Lowest score</option></select>
+        <button class="btn btn-ghost btn-sm" id="exportBtn"><span data-i="download"></span>Export CSV</button>
+        <button class="btn btn-danger btn-sm" id="clearBtn"><span data-i="trash"></span>Clear all</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Message</th><th>Channel</th><th>Verdict</th><th>Score</th><th>Date</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="pager"><span id="info"></span><div><button class="btn btn-ghost btn-sm" id="prev">← Prev</button><button class="btn btn-ghost btn-sm" id="next">Next →</button></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="detail"><div class="glass">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3>Scan details</h3><button class="icon-btn" id="closeDetail" aria-label="Close" style="width:34px;height:34px">✕</button></div>
+  <div id="dBody"></div>
+</div></div>
+
+<div class="modal" id="confirm"><div class="glass">
+  <h3 id="cTitle">Are you sure?</h3><p id="cText"></p>
+  <div class="actions"><button class="btn btn-ghost" id="cNo">Cancel</button><button class="btn btn-danger" id="cYes">Delete</button></div>
+</div></div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/history.js"></script>
+</body>
+</html>

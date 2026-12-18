@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="profile">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="topbar" id="topbar"></div>
+
+    <section class="profile-grid">
+      <aside class="profile-card glass">
+        <div class="avatar xl" id="pAvatar"></div>
+        <h3 id="pName"></h3>
+        <p id="pEmail"></p>
+        <div style="margin-top:12px"><span class="tag safe" id="pPlan"></span></div>
+        <div class="mini-stats">
+          <div><b id="sTotal">0</b><span>Scans</span></div>
+          <div><b id="sSpam">0</b><span>Spam</span></div>
+          <div><b id="sSince">—</b><span>Joined</span></div>
+        </div>
+        <button class="btn btn-ghost btn-block" id="logoutBtn" style="margin-top:22px"><span data-i="logout"></span>Log out</button>
+      </aside>
+
+      <section class="panel glass">
+        <div class="tabs" id="tabs">
+          <button class="on" data-tab="info">Personal info</button>
+          <button data-tab="security">Security</button>
+          <button data-tab="api">API access</button>
+          <button data-tab="prefs">Preferences</button>
+        </div>
+
+        <div class="tab-pane on" id="tab-info">
+          <h3>Personal information</h3><div class="sub">Update your name, organisation and role. Email and phone are verified by OTP and cannot be changed here.</div>
+          <form id="infoForm" novalidate>
+            <div class="grid-2">
+              <div class="field"><label for="name">Full name</label><div class="input-wrap"><span data-i="user"></span><input class="input" id="name" required></div></div>
+              <div class="field"><label for="phone">Phone</label><div class="input-wrap"><span data-i="phone"></span><input class="input" id="phone" type="tel" readonly></div></div>
+            </div>
+            <div class="field"><label for="email">Email address</label><div class="input-wrap"><span data-i="mail"></span><input class="input" id="email" type="email" readonly></div></div>
+            <div class="grid-2">
+              <div class="field"><label for="org">Organisation</label><div class="input-wrap"><span data-i="globe"></span><input class="input" id="org" placeholder="Company name"></div></div>
+              <div class="field"><label for="role">Role</label><div class="input-wrap"><span data-i="spark"></span><input class="input" id="role" placeholder="e.g. Security Analyst"></div></div>
+            </div>
+            <div class="error" id="infoErr"></div>
+            <button class="btn btn-primary" type="submit">Save changes <span data-i="check"></span></button>
+          </form>
+        </div>
+
+        <div class="tab-pane" id="tab-security">
+          <h3>Change password</h3><div class="sub">Use a strong password you don’t use anywhere else.</div>
+          <form id="pwForm" novalidate>
+            <div class="field"><label for="cur">Current password</label><div class="input-wrap"><span data-i="lock"></span><input class="input" id="cur" type="password" autocomplete="current-password"><button type="button" class="toggle-eye" aria-label="Show password"></button></div></div>
+            <div class="grid-2">
+              <div class="field"><label for="np">New password</label><div class="input-wrap"><span data-i="lock"></span><input class="input" id="np" type="password" autocomplete="new-password"></div></div>
+              <div class="field"><label for="cp">Confirm new password</label><div class="input-wrap"><span data-i="lock"></span><input class="input" id="cp" type="password" autocomplete="new-password"></div></div>
+            </div>
+            <div class="error" id="pwErr"></div>
+            <button class="btn btn-primary" type="submit">Update password</button>
+          </form>
+          <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--border-soft)">
+            <h3 style="color:var(--danger)">Danger zone</h3><div class="sub">Deleting your account removes your profile and all scan history.</div>
+            <button class="btn btn-danger" id="delAcc"><span data-i="trash"></span>Delete account</button>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-api">
+          <h3>API access</h3><div class="sub">Your key is stored hashed, so it is shown in full only once, right after you regenerate it.</div>
+          <div class="keybox"><span id="apiKey">••••••••••••••••</span><button id="copyKey" aria-label="Copy" data-i="copy"></button><button id="showKey" aria-label="Reveal" data-i="eye"></button></div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="regenKey"><span data-i="bolt"></span>Regenerate key</button></div>
+          <div style="margin-top:22px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border-soft);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#c9d1c0;overflow-x:auto;white-space:pre">curl -X POST https://api.your-domain.com/v1/analyze \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"text":"Congratulations, you won!"}'</div>
+        </div>
+
+        <div class="tab-pane" id="tab-prefs">
+          <h3>Preferences</h3><div class="sub">Choose how SpamSense keeps you informed.</div>
+          <div class="pref"><div><b>Email alerts</b><span>Get notified when a high-risk message is detected (not active yet)</span></div><label class="switch"><input type="checkbox" data-pref="alerts" checked><i></i></label></div>
+          <div class="pref"><div><b>Weekly summary</b><span>A digest of your scan activity every Monday (not active yet)</span></div><label class="switch"><input type="checkbox" data-pref="weekly"><i></i></label></div>
+          <div class="pref"><div><b>Auto-save scans</b><span>Store every analysis in your history</span></div><label class="switch"><input type="checkbox" data-pref="autosave" checked><i></i></label></div>
+          <div class="pref"><div><b>Strict detection mode</b><span>Flag borderline messages as suspicious</span></div><label class="switch"><input type="checkbox" data-pref="strict"><i></i></label></div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="confirm"><div class="glass">
+  <h3>Delete your account?</h3><p>This permanently removes your account and all scan history. This cannot be undone.</p>
+  <div class="field" style="margin-top:14px"><label for="delPw">Confirm with your password</label><div class="input-wrap"><span data-i="lock"></span><input class="input" id="delPw" type="password" autocomplete="current-password"></div></div><div class="error" id="delErr"></div>
+  <div class="actions"><button class="btn btn-ghost" id="cNo">Cancel</button><button class="btn btn-danger" id="cYes">Delete account</button></div>
+</div></div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/profile.js"></script>
+</body>
+</html>

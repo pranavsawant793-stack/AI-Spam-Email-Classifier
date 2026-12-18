@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="login">
+<main class="auth">
+  <section class="auth-side">
+    <a href="index.html" class="logo"><span class="logo-mark" data-i="leaf"></span>SPAMSENSE</a>
+    <h1>Welcome <span class="serif-accent">back</span> to calmer inboxes.</h1>
+    <p>Sign in to scan messages, review your history and keep every channel protected by AI.</p>
+    <div class="auth-points">
+      <div><span class="f-icon" data-i="bolt"></span>Real-time spam &amp; phishing detection</div>
+      <div><span class="f-icon" data-i="lock"></span>Secure sign-in with a real-time one-time code</div>
+      <div><span class="f-icon" data-i="clock"></span>Complete, searchable scan history</div>
+    </div>
+  </section>
+
+  <section class="auth-card glass">
+    <h2>Log in</h2>
+    <p class="sub">Enter your credentials to access your dashboard.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <div class="input-wrap"><span data-i="mail"></span><input class="input" id="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap"><span data-i="lock"></span><input class="input" id="password" type="password" placeholder="••••••••" autocomplete="current-password" required><button type="button" class="toggle-eye" aria-label="Show password"></button></div>
+      </div>
+      <div class="error" id="err" role="alert"></div>
+      <div class="row-between" style="margin-top:10px">
+        <label class="check"><input type="checkbox" id="remember" checked> Remember me</label>
+        <a href="#" class="link" id="forgot">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="submitBtn" type="submit">Continue <span data-i="arrow"></span></button>
+    </form>
+    <div class="divider">or continue with</div>
+    <div class="social">
+      <button class="btn btn-ghost" type="button" data-soc="Google"><span data-i="google"></span>Google</button>
+      <button class="btn btn-ghost" type="button" data-soc="GitHub"><span data-i="github"></span>GitHub</button>
+    </div>
+    <p class="auth-foot">New to SpamSense? <a href="register.html" class="link">Create an account</a></p>
+  </section>
+</main>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/auth.js"></script>
+</body>
+</html>

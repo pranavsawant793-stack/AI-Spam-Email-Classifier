@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="register">
+<main class="auth">
+  <section class="auth-side">
+    <a href="index.html" class="logo"><span class="logo-mark" data-i="leaf"></span>SPAMSENSE</a>
+    <h1>Start protecting <span class="serif-accent">everything</span> you read.</h1>
+    <p>Create your free account and get 14 days of Pro — no credit card required.</p>
+    <div class="auth-points">
+      <div><span class="f-icon" data-i="spark"></span>AI verdicts with plain-English reasons</div>
+      <div><span class="f-icon" data-i="key"></span>Instant API key for your apps</div>
+      <div><span class="f-icon" data-i="shield"></span>Your data stays private &amp; deletable</div>
+    </div>
+  </section>
+
+  <section class="auth-card glass">
+    <h2>Create account</h2>
+    <p class="sub">It takes less than a minute.</p>
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <div class="input-wrap"><span data-i="user"></span><input class="input" id="name" placeholder="Jane Doe" autocomplete="name" required></div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input-wrap"><span data-i="mail"></span><input class="input" id="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <div class="input-wrap"><span data-i="phone"></span><input class="input" id="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap"><span data-i="lock"></span><input class="input" id="password" type="password" placeholder="Min. 8 characters" autocomplete="new-password" required><button type="button" class="toggle-eye" aria-label="Show password"></button></div>
+        <div class="strength"><i></i><i></i><i></i><i></i></div>
+        <div class="strength-text" id="strengthText">Use 8+ characters with letters, numbers &amp; symbols</div>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <div class="input-wrap"><span data-i="lock"></span><input class="input" id="confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required></div>
+      </div>
+      <label class="check" style="font-size:13px;color:var(--muted);margin-bottom:6px"><input type="checkbox" id="terms"> <span>I agree to the <a href="#" class="link">Terms</a> and <a href="#" class="link">Privacy Policy</a></span></label>
+      <div class="error" id="err" role="alert" style="margin-bottom:14px"></div>
+      <button class="btn btn-primary btn-lg btn-block" id="submitBtn" type="submit">Create account <span data-i="arrow"></span></button>
+    </form>
+    <p class="auth-foot">Already have an account? <a href="login.html" class="link">Log in</a></p>
+  </section>
+</main>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/auth.js"></script>
+</body>
+</html>

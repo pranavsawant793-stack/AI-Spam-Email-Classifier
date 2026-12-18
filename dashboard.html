@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — SpamSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="topbar" id="topbar"></div>
+
+    <section class="kpis">
+      <div class="kpi glass"><div class="k-top">Total scans<div class="f-icon" data-i="scan"></div></div><b id="kTotal">0</b><div class="delta" id="dTotal"></div></div>
+      <div class="kpi glass"><div class="k-top">Spam blocked<div class="f-icon" data-i="shieldx"></div></div><b id="kSpam">0</b><div class="delta down" id="dSpam"></div></div>
+      <div class="kpi glass"><div class="k-top">Safe messages<div class="f-icon" data-i="shield"></div></div><b id="kSafe">0</b><div class="delta" id="dSafe"></div></div>
+      <div class="kpi glass"><div class="k-top">Detection rate<div class="f-icon" data-i="bolt"></div></div><b id="kRate">0%</b><div class="delta">Model v2.0 · live</div></div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="panel glass">
+        <div class="panel-head"><div><h3>Scan a message</h3><div class="sub">Paste any email, SMS or chat text and let AI check it.</div></div>
+          <select class="select" id="channel" style="width:auto;padding:9px 14px;border-radius:999px;font-size:13px"><option>Email</option><option>SMS</option><option>Chat</option><option>Social</option></select>
+        </div>
+        <textarea class="textarea" id="msg" placeholder="Paste a suspicious message here…" maxlength="5000"></textarea>
+        <div class="scan-actions">
+          <div class="samples"><span class="muted" style="font-size:12px;align-self:center">Try:</span>
+            <button class="chip" data-sample="Congratulations!! You have WON $10,000. Click here to claim now: bit.ly/win-big — limited time offer!">Prize scam</button>
+            <button class="chip" data-sample="URGENT: Your bank account has been suspended. Verify your password and card number immediately at www.secure-bank-login.co">Phishing</button>
+            <button class="chip" data-sample="Hi Priya, attaching the slides for tomorrow's review. Let me know if you want any changes.">Normal mail</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="muted" id="count" style="font-size:12px">0 / 5000</span>
+            <button class="btn btn-primary" id="scanBtn">Analyze <span data-i="spark"></span></button></div>
+        </div>
+        <div class="scan-result" id="result">
+          <div class="verdict">
+            <div class="gauge" id="gauge"><span id="gScore">0%</span></div>
+            <div><div id="vTag"></div><h3 id="vTitle" style="margin:8px 0 2px;font-size:18px"></h3><div class="muted" style="font-size:13px" id="vSub"></div></div>
+          </div>
+          <ul class="reasons" id="reasons"></ul>
+        </div>
+      </div>
+
+      <div class="panel glass">
+        <h3>Threat breakdown</h3><div class="sub">All-time classification of your scans</div>
+        <div class="donut-wrap">
+          <svg id="donut" width="170" height="170" viewBox="0 0 42 42" style="transform:rotate(-90deg)"></svg>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div style="margin-top:22px;padding:16px;border-radius:16px;background:rgba(200,245,106,.05);border:1px solid var(--border);font-size:13.5px;color:var(--muted)">
+          <b style="color:var(--lime)">Tip:</b> Messages scoring above 60% should be deleted without clicking any link.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass" style="margin-bottom:20px">
+      <div class="panel-head"><div><h3>Scan activity</h3><div class="sub">Threats vs. safe messages over the last 7 days</div></div>
+        <div style="display:flex;gap:18px;font-size:12.5px;color:var(--muted)"><span style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:#ff6b6b"></i>Threats</span><span style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:#c8f56a"></i>Safe</span></div>
+      </div>
+      <div id="chart" style="width:100%"></div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head"><div><h3>Recent scans</h3><div class="sub">Your latest five analyses</div></div><a href="history.html" class="btn btn-ghost btn-sm">View all <span data-i="arrow"></span></a></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Message</th><th>Channel</th><th>Verdict</th><th>Score</th><th>When</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
